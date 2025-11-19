@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCM Admin Panel</title>
+    <script>
+        function disableButton() {
+            const button = document.querySelector('button');
+            button.disabled = true;
+            button.textContent = 'Sending...';
+            return true; // Allow form submission
+        }
+    </script>
+</head>
+<body>
+    <h1>Send FCM Message</h1>
+    <form action="/send" method="POST" onsubmit="disableButton()">
+        <label for="token">FCM Token:</label><br>
+        <textarea id="token" name="token" required style="width: 100%; height: 100px;"></textarea><br><br>
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+        <label for="body">Body:</label><br>
+        <textarea id="body" name="body" required style="width: 100%; height: 50px;"></textarea><br><br>
+        <button type="submit">Send Message</button>
+    </form>
+    <div id="result"></div>
+</body>
+</html>
